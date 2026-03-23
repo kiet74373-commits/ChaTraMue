@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}Trang chủ - ChaTraMue Vietnam{% endblock %}
+
+{% block content %}
+<!-- Hero Banner -->
+<section class="hero-banner text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold">Chào mừng đến với ChaTraMue</h1>
+                <p class="lead">Hương vị trà Thái nguyên bản từ vùng đất Thái Lan, mang đến cho bạn trải nghiệm tuyệt vời nhất.</p>
+                <a href="{{ url_for('main.products') }}" class="btn btn-light btn-lg">
+                    <i class="fas fa-shopping-bag"></i> Xem sản phẩm
+                </a>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{{ url_for('static', filename='images/ChaTraMue2_a1f8934c-a3cc-46da-a2be-58cc9f716369_300x300.png') }}" alt="ChaTraMue Tea" class="img-fluid rounded shadow hero-logo" style="max-height: 400px;">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Image Slider -->
+{% if banners %}
+<section class="banner-slider py-4">
+    <div class="container">
+        <div id="bannerCarousel" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                {% for banner in banners %}
+                <button type="button" data-bs-target="#bannerCarousel" data-bs-slide-to="{{ loop.index0 }}" 
+                        {% if loop.first %}class="active"{% endif %}></button>
+                {% endfor %}
+            </div>
+            <div class="carousel-inner rounded">
+                {% for banner in banners %}
+                <div class="carousel-item {% if loop.first %}active{% endif %}">
+                    <img src="{{ url_for('static', filename='images/' + banner.src.split('/')[-1]) }}" 
+                         class="d-block w-100" alt="Banner {{ loop.index }}" 
+                         style="height: 400px; object-fit: cover;">
+                </div>
+                {% endfor %}
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- Featured Products -->
+<section class="featured-products py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Sản phẩm nổi bật</h2>
+        <div class="row">
+            {% for product in featured_products %}
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm product-card">
+                    <img src="{{ url_for('static', filename='images/' + product.image.split('/')[-1]) }}" class="card-img-top" alt="{{ product.name }}" style="height: 250px; object-fit: cover;">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="card-text text-muted">{{ product.description[:100] }}...</p>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="h5 text-success mb-0">{{ "{:,}".format(product.price) }}đ</span>
+                                <a href="{{ url_for('main.product_detail', slug=product.slug) }}" class="btn btn-success">
+                                    <i class="fas fa-eye"></i> Xem chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="{{ url_for('main.products') }}" class="btn btn-outline-success btn-lg">
+                <i class="fas fa-th-large"></i> Xem tất cả sản phẩm
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="why-choose-us py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Tại sao chọn ChaTraMue?</h2>
+        <div class="row">
+            <div class="col-lg-4 text-center mb-4">
+                <div class="feature-box">
+                    <i class="fas fa-leaf fa-3x text-success mb-3"></i>
+                    <h4>Nguyên liệu tự nhiên</h4>
+                    <p>Trà được trồng và thu hoạch từ các vùng núi cao nguyên Thái Lan với quy trình hoàn toàn tự nhiên.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center mb-4">
+                <div class="feature-box">
+                    <i class="fas fa-award fa-3x text-success mb-3"></i>
+                    <h4>Chất lượng cao</h4>
+                    <p>Kiểm soát chất lượng nghiêm ngặt từ khâu thu hoạch đến sản xuất, đảm bảo hương vị tuyệt hão.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center mb-4">
+                <div class="feature-box">
+                    <i class="fas fa-shipping-fast fa-3x text-success mb-3"></i>
+                    <h4>Giao hàng nhanh</h4>
+                    <p>Hệ thống giao hàng nhanh chóng, đảm bảo sản phẩm đến tay khách hàng trong thời gian ngắn nhất.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.hero-banner {
+    background: linear-gradient(135deg, #52c41a, #389e0d);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('{{ url_for("static", filename="images/Banner.jpg") }}') center/cover;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.hero-banner .container {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-logo {
+    background: white !important;
+    padding: 15px;
+    border-radius: 15px;
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.carousel-item img {
+    border-radius: 15px;
+}
+
+.product-card {
+    transition: all 0.3s ease;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.product-card .card-img-top {
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.feature-box {
+    padding: 2.5rem 2rem;
+    background: white;
+    border-radius: 20px;
+    height: 100%;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #f0f0f0;
+}
+
+.feature-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+.feature-box i {
+    color: #52c41a;
+}
+
+.btn-success {
+    background: linear-gradient(45deg, #52c41a, #389e0d);
+    border: none;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    background: linear-gradient(45deg, #389e0d, #237804);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(82, 196, 26, 0.3);
+}
+
+.btn-outline-success {
+    border: 2px solid #52c41a;
+    color: #52c41a;
+    border-radius: 10px;
+    padding: 12px 24px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-success:hover {
+    background: #52c41a;
+    border-color: #52c41a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(82, 196, 26, 0.3);
+}
+
+.text-success {
+    color: #52c41a !important;
+}
+
+/* Carousel improvements */
+.carousel-indicators button {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin: 0 5px;
+}
+
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0,0,0,0.5);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+}
+
+/* Section spacing */
+section {
+    padding: 4rem 0;
+}
+
+.why-choose-us {
+    background: linear-gradient(135deg, #f6ffed, #f0fff0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-banner h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-banner .lead {
+        font-size: 1.1rem;
+    }
+    
+    .feature-box {
+        padding: 2rem 1.5rem;
+        margin-bottom: 2rem;
+    }
+    
+    .carousel-item img {
+        height: 250px !important;
+    }
+}
+</style>
+{% endblock %}

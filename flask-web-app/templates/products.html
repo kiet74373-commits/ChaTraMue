@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}Sản phẩm - ChaTraMue Vietnam{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="h2">Sản phẩm</h1>
+            <p class="text-muted">Khám phá bộ sưu tập trà Thái ngon nhất từ ChaTraMue</p>
+        </div>
+        <div class="col-md-4">
+            <!-- Search Form -->
+            <form method="GET" class="d-flex">
+                <input type="text" class="form-control me-2" name="search" 
+                       placeholder="Tìm kiếm sản phẩm..." value="{{ search_term }}">
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3 mb-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-filter"></i> Danh mục</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <a href="{{ url_for('main.products') }}" 
+                               class="text-decoration-none {% if not current_category %}text-success fw-bold{% endif %}">
+                                Tất cả sản phẩm
+                            </a>
+                        </li>
+                        {% for category in categories %}
+                        <li class="mb-2">
+                            <a href="{{ url_for('main.products', category=category) }}" 
+                               class="text-decoration-none {% if current_category == category %}text-success fw-bold{% endif %}">
+                                {{ category|category_name }}
+                            </a>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="col-lg-9">
+            {% if products %}
+                <div class="row">
+                    {% for product in products %}
+                    <div class="col-lg-4 col-md-6 mb-4">
+                        <div class="card h-100 product-card shadow-sm">
+                            <div class="position-relative">
+                                <img src="{{ url_for('static', filename='images/' + product.image.split('/')[-1]) }}" 
+                                     class="card-img-top" alt="{{ product.name }}" 
+                                     style="height: 250px; object-fit: cover;">
+                                {% if product.featured %}
+                                <span class="position-absolute top-0 start-0 badge bg-warning text-dark m-2">
+                                    <i class="fas fa-star"></i> Nổi bật
+                                </span>
+                                {% endif %}
+                            </div>
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">{{ product.name }}</h5>
+                                <p class="card-text text-muted flex-grow-1">
+                                    {{ product.description[:80] }}{% if product.description|length > 80 %}...{% endif %}
+                                </p>
+                                <div class="mt-auto">
+                                    <div class="d-flex justify-content-between align-items-center mb-2">
+                                        <span class="h5 text-success mb-0">{{ "{:,}".format(product.price) }}đ</span>
+                                        <small class="text-muted">
+                                            <i class="fas fa-tag"></i> {{ product.category|category_name }}
+                                        </small>
+                                    </div>
+                                    <div class="d-grid gap-2">
+                                        <a href="{{ url_for('main.product_detail', slug=product.slug) }}" 
+                                           class="btn btn-success">
+                                            <i class="fas fa-eye"></i> Xem chi tiết
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                    <h3 class="text-muted">Không tìm thấy sản phẩm</h3>
+                    <p class="text-muted">
+                        {% if search_term %}
+                            Không có sản phẩm nào phù hợp với từ khóa "{{ search_term }}"
+                        {% else %}
+                            Không có sản phẩm nào trong danh mục này
+                        {% endif %}
+                    </p>
+                    <a href="{{ url_for('main.products') }}" class="btn btn-success">
+                        <i class="fas fa-arrow-left"></i> Xem tất cả sản phẩm
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Category sidebar styling */
+.card-body ul.list-unstyled li a {
+    color: #333 !important;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: block;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.card-body ul.list-unstyled li a:hover {
+    background-color: #f8f9fa;
+    color: #52c41a !important;
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card-body ul.list-unstyled li a.text-success {
+    background-color: #52c41a;
+    color: white !important;
+}
+
+.card-body ul.list-unstyled li a.text-success:hover {
+    background-color: #389e0d;
+    color: white !important;
+    transform: translateX(5px);
+}
+</style>
+{% endblock %}

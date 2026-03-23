@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block title %}Giới thiệu - ChaTraMue Vietnam{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="display-4 text-success mb-3 fw-bold">Về ChaTraMue Vietnam</h1>
+                <p class="lead text-muted fw-semibold">Hương vị trà Thái nguyên bản từ vùng đất Thái Lan</p>
+            </div>
+            
+            <div class="row mb-5 align-items-center">
+                <div class="col-md-6 mb-4 text-center">
+                    <img src="{{ url_for('static', filename='images/Banner.jpg') }}" 
+                         alt="ChaTraMue Tea" class="img-fluid rounded shadow about-image">
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="about-content">
+                        <h3 class="text-success mb-3 fw-bold">Câu chuyện của chúng tôi</h3>
+                        <p>ChaTraMue được thành lập với sứ mệnh mang đến cho người Việt Nam những ly trà Thái ngon nhất, 
+                        với hương vị đậm đà và chất lượng tuyệt vời.</p>
+                        <p>Từ những ngày đầu thành lập, chúng tôi luôn cam kết sử dụng nguyên liệu trà cao cấp 
+                        được nhập khẩu trực tiếp từ Thái Lan, đảm bảo hương vị nguyên bản và chất lượng tốt nhất.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row text-center mb-5">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card p-4">
+                        <i class="fas fa-leaf fa-3x text-success mb-3"></i>
+                        <h4 class="fw-bold">Nguyên liệu tự nhiên</h4>
+                        <p>Trà được trồng và thu hoạch từ các vùng núi cao nguyên Thái Lan</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card p-4">
+                        <i class="fas fa-award fa-3x text-success mb-3"></i>
+                        <h4 class="fw-bold">Chất lượng cao</h4>
+                        <p>Kiểm soát chất lượng nghiêm ngặt từ khâu thu hoạch đến sản xuất</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-card p-4">
+                        <i class="fas fa-heart fa-3x text-success mb-3"></i>
+                        <h4 class="fw-bold">Phục vụ tận tâm</h4>
+                        <p>Đội ngũ nhân viên chuyên nghiệp, phục vụ khách hàng tận tình</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-light rounded p-4">
+                <h3 class="text-success mb-3 fw-bold">Sứ mệnh của chúng tôi</h3>
+                <p class="mb-3">Mang đến cho khách hàng những trải nghiệm tuyệt vời nhất với:</p>
+                <ul class="list-unstyled">
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Sản phẩm trà chất lượng cao</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Dịch vụ khách hàng xuất sắc</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Giá cả hợp lý và minh bạch</li>
+                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Không gian thưởng trà thoải mái</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.feature-card {
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    height: 100%;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.about-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px !important;
+}
+
+.about-content {
+    padding: 20px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-content h3 {
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    line-height: 1.6;
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .about-image {
+        margin-bottom: 20px;
+    }
+    
+    .about-content {
+        padding: 10px;
+        text-align: center;
+    }
+    
+    .about-content p {
+        text-align: left;
+    }
+}
+</style>
+{% endblock %}

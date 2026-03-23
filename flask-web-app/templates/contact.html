@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block title %}Liên hệ - ChaTraMue Vietnam{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="display-4 text-success mb-3">Liên hệ với chúng tôi</h1>
+                <p class="lead text-muted">Chúng tôi luôn sẵn sàng lắng nghe và hỗ trợ bạn</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="text-success mb-3">
+                                <i class="fas fa-info-circle"></i> Thông tin liên hệ
+                            </h4>
+                            
+                            <div class="contact-info">
+                                <div class="mb-3">
+                                    <i class="fas fa-map-marker-alt text-success me-2"></i>
+                                    <strong>Địa chỉ:</strong><br>
+                                    <span class="ms-4">318 San Phan Xích Long, Quận Phú Nhuận, Thành Phố Hồ Chí Minh</span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <i class="fas fa-phone text-success me-2"></i>
+                                    <strong>Điện thoại:</strong><br>
+                                    <span class="ms-4">0123-456-789</span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <i class="fas fa-envelope text-success me-2"></i>
+                                    <strong>Email:</strong><br>
+                                    <span class="ms-4">info@chatramue.vn</span>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <i class="fas fa-clock text-success me-2"></i>
+                                    <strong>Giờ mở cửa:</strong><br>
+                                    <span class="ms-4">Thứ 2 - Chủ nhật: 7:00 - 22:00</span>
+                                </div>
+                            </div>
+                            
+                            <div class="social-links mt-4">
+                                <h5 class="text-success mb-3">Theo dõi chúng tôi</h5>
+                                <a href="#" class="btn btn-outline-success me-2">
+                                    <i class="fab fa-facebook"></i> Facebook
+                                </a>
+                                <a href="#" class="btn btn-outline-success me-2">
+                                    <i class="fab fa-instagram"></i> Instagram
+                                </a>
+                                <a href="#" class="btn btn-outline-success">
+                                    <i class="fab fa-youtube"></i> YouTube
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h4 class="text-success mb-3">
+                                <i class="fas fa-paper-plane"></i> Gửi tin nhắn
+                            </h4>
+                            
+                            <form>
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Họ và tên *</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email *</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="phone" class="form-label">Số điện thoại</label>
+                                    <input type="tel" class="form-control" id="phone">
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">Chủ đề *</label>
+                                    <select class="form-control" id="subject" required>
+                                        <option value="">Chọn chủ đề</option>
+                                        <option value="general">Thông tin chung</option>
+                                        <option value="order">Đặt hàng</option>
+                                        <option value="complaint">Khiếu nại</option>
+                                        <option value="feedback">Góp ý</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Nội dung *</label>
+                                    <textarea class="form-control" id="message" rows="4" required></textarea>
+                                </div>
+                                
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-success">
+                                        <i class="fas fa-paper-plane"></i> Gửi tin nhắn
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Map section -->
+            <div class="mt-5">
+                <div class="card">
+                    <div class="card-header">
+                        <h4 class="mb-0"><i class="fas fa-map"></i> Bản đồ</h4>
+                    </div>
+                    <div class="card-body p-0">
+                        <!-- Google Maps Embed -->
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3919.0685302495453!2d106.68380731531473!3d10.802136061604095!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x317529b2c1b2b5c9%3A0x8c5b2c1b2b5c9a8b!2s318%20San%20Phan%20X%C3%ADch%20Long%2C%20Ph%C6%B0%E1%BB%9Dng%201%2C%20Ph%C3%BA%20Nhu%E1%BA%ADn%2C%20Th%C3%A0nh%20ph%E1%BB%91%20H%E1%BB%93%20Ch%C3%AD%20Minh%2C%20Vi%E1%BB%87t%20Nam!5e0!3m2!1svi!2s!4v1696606800000!5m2!1svi!2s" 
+                            width="100%" 
+                            height="400" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelector('form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    // Get form data
+    const formData = new FormData(this);
+    const data = Object.fromEntries(formData);
+    
+    // Simple validation
+    if (!data.name || !data.email || !data.subject || !data.message) {
+        alert('Vui lòng điền đầy đủ thông tin bắt buộc');
+        return;
+    }
+    
+    // Simulate sending message
+    alert('Cảm ơn bạn đã gửi tin nhắn! Chúng tôi sẽ phản hồi sớm nhất có thể.');
+    this.reset();
+});
+</script>
+{% endblock %}

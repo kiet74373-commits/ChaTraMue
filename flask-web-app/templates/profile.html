@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Thông tin cá nhân - ChaTraMue Vietnam{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row">
+        <div class="col-lg-4">
+            <!-- User Info Card -->
+            <div class="card mb-4">
+                <div class="card-body text-center">
+                    <div class="avatar mb-3">
+                        <i class="fas fa-user-circle fa-5x text-success"></i>
+                    </div>
+                    <h5>{{ user.full_name }}</h5>
+                    <p class="text-muted">{{ user.email }}</p>
+                    <p class="text-muted">{{ user.phone }}</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h6 class="mb-0">Thao tác nhanh</h6>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                            <i class="fas fa-edit"></i> Chỉnh sửa thông tin
+                        </button>
+                        <button class="btn btn-outline-warning" data-bs-toggle="modal" data-bs-target="#changePasswordModal">
+                            <i class="fas fa-key"></i> Đổi mật khẩu
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-8">
+            <!-- Order History -->
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Lịch sử đơn hàng</h5>
+                    <span class="badge bg-success">{{ orders|length }} đơn hàng</span>
+                </div>
+                <div class="card-body">
+                    {% if orders %}
+                        {% for order in orders %}
+                        <div class="order-item border rounded p-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <h6>Đơn hàng #{{ order.id }}</h6>
+                                    <p class="text-muted mb-1">{{ order.order_date|vietnam_datetime }}</p>
+                                    <p class="mb-1">
+                                        <span class="badge bg-{% if order.status == 'pending' %}warning{% elif order.status == 'confirmed' %}info{% elif order.status == 'delivered' %}success{% else %}danger{% endif %}">
+                                            {% if order.status == 'pending' %}Đang xử lý
+                                            {% elif order.status == 'confirmed' %}Đã xác nhận
+                                            {% elif order.status == 'delivered' %}Đã giao hàng
+                                            {% else %}Đã hủy{% endif %}
+                                        </span>
+                                    </p>
+                                </div>
+                                <div class="text-end">
+                                    <h6 class="text-success">{{ "{:,}".format(order.total) }}đ</h6>
+                                    <small class="text-muted">{{ order.items|length }} sản phẩm</small>
+                                </div>
+                            </div>
+                            
+                            <div class="order-items mt-2">
+                                {% for item in order.items[:3] %}
+                                <small class="text-muted">
+                                    {{ item.product.name if item.product else 'N/A' }} 
+                                    ({{ item.size }}) x{{ item.quantity }}{% if not loop.last %}, {% endif %}
+                                </small>
+                                {% endfor %}
+                                {% if order.items|length > 3 %}
+                                <small class="text-muted">... và {{ order.items|length - 3 }} sản phẩm khác</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                            <p class="text-muted">Bạn chưa có đơn hàng nào</p>
+                            <a href="{{ url_for('main.products') }}" class="btn btn-success">
+                                <i class="fas fa-shopping-bag"></i> Mua hàng ngay
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Profile Modal -->
+<div class="modal fade" id="editProfileModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Chỉnh sửa thông tin</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('auth.update_profile') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="editFullName" class="form-label">Họ và tên</label>
+                        <input type="text" class="form-control" id="editFullName" name="full_name" 
+                               value="{{ user.full_name }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editPhone" class="form-label">Số điện thoại</label>
+                        <input type="tel" class="form-control" id="editPhone" name="phone" 
+                               value="{{ user.phone }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editAddress" class="form-label">Địa chỉ</label>
+                        <textarea class="form-control" id="editAddress" name="address" rows="3">{{ user.address }}</textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-success">Lưu thay đổi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal fade" id="changePasswordModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Đổi mật khẩu</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('auth.change_password') }}">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="currentPassword" class="form-label">Mật khẩu hiện tại</label>
+                        <input type="password" class="form-control" id="currentPassword" name="current_password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newPassword" class="form-label">Mật khẩu mới</label>
+                        <input type="password" class="form-control" id="newPassword" name="new_password" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="confirmNewPassword" class="form-label">Xác nhận mật khẩu mới</label>
+                        <input type="password" class="form-control" id="confirmNewPassword" name="confirm_password" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                    <button type="submit" class="btn btn-warning">Đổi mật khẩu</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
